@@ -32,6 +32,9 @@ a{color:#2d2e45;text-decoration:none}a:hover{color:#b2292e}
 .rise{animation:rise .9s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(18px)}}
 .chip:hover{background:#fff;color:#2d2e45}
 @media (prefers-reduced-motion: reduce){.hero-img,.rise{animation:none}.card,.zoom img,.btn{transition:none}}
+.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero-vid::-webkit-media-controls-start-playback-button{display:none!important}
+.vid-btn{position:absolute;right:20px;top:20px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(25,22,40,.45);color:#fff;font:600 13px Inter,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion: reduce){.hero-vid,.vid-btn{display:none}}
 </style>
 <style>*{box-sizing:border-box}img{max-width:100%}html{scroll-behavior:smooth}@media(max-width:700px){header{position:static!important}header>div{padding:14px 18px!important;gap:10px!important}header nav.nav{order:3;width:100%;flex-wrap:nowrap!important;overflow-x:auto;gap:22px!important;font-size:15px!important;padding-bottom:4px;scrollbar-width:none}header nav.nav a{white-space:nowrap}header svg[role=img]{height:26px!important}h1{font-size:46px!important}h2{font-size:36px!important}section [style*="padding: 64px"],section [style*="padding: 72px 64px"]{padding:32px 24px!important}}</style>
 </head>
@@ -62,7 +65,9 @@ a{color:#2d2e45;text-decoration:none}a:hover{color:#b2292e}
 
 <section style="position: relative; height: 680px; overflow: hidden; display: flex; align-items: flex-end">
 <img class="hero-img" src="lavender-hero.jpg" alt="Rows of blooming lavender on a hillside" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%">
-<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(25,22,40,.72) 0%, rgba(25,22,40,.35) 45%, rgba(25,22,40,0) 75%)"></div>
+<video class="hero-vid" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="https://establishgrowth.github.io/melissas-botanicals-home/hero-video.mp4" type="video/mp4"></video>
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(25,22,40,.78) 0%, rgba(25,22,40,.5) 45%, rgba(25,22,40,.08) 80%)"></div>
+<button type="button" class="vid-btn" aria-label="Pause or play background video" onclick="var v=this.parentNode.querySelector('video');if(v.paused){v.play();this.textContent='❚❚'}else{v.pause();this.textContent='▶'}">❚❚</button>
 <div class="rise" style="position: relative; max-width: 1280px; width: 100%; margin: 0 auto; padding: 0 32px 80px; box-sizing: border-box; color: #fff">
 <p style="margin: 0 0 18px; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: #E9DDF3">Organic · Wildcrafted · Biodynamic</p>
 <h1 style="margin: 0; max-width: 680px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 76px; line-height: 1.02">Nature's intelligence, bottled.</h1>
